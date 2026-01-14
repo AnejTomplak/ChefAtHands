@@ -7,6 +7,7 @@ metadata:
     app: logging-service
 spec:
   replicas: 1
+  revisionHistoryLimit: 1
   selector:
     matchLabels:
       app: logging-service
@@ -18,6 +19,7 @@ spec:
       containers:
       - name: logging-service
         image: anejt/chefathands-logging-service:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8082
         env:

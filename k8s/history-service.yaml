@@ -7,6 +7,7 @@ metadata:
     app: history-service
 spec:
   replicas: 1
+  revisionHistoryLimit: 1
   selector:
     matchLabels:
       app: history-service
@@ -18,6 +19,7 @@ spec:
       containers:
       - name: history-service
         image: anejt/chefathands-history-service:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8088
         env:
